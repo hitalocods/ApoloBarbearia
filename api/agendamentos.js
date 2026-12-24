@@ -1,6 +1,7 @@
 import { query, isDbConfigured } from '../lib/db.js';
 import { sendPushToAll } from '../lib/pushHelper.js';
 import { verifyAuth } from '../lib/authCheck.js';
+import { ensurePacotesSchema, findActivePacoteByPhone, syncAgendamentoPacoteOnStatus, devolverCortePacote } from '../lib/pacoteHelper.js';
 
 export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -14,6 +15,7 @@ export default async function handler(req, res) {
     }
 
     try {
+        await ensurePacotesSchema();
         // Limpeza inteligente automática em background (remove cancelados com mais de 180 dias para economizar o plano Neon)
         if (Math.random() < 0.1) {
             query`DELETE FROM agendamentos WHERE status = 'cancelado' AND data < CURRENT_DATE - INTERVAL '180 days'`.catch(() => {});
@@ -48,7 +50,7 @@ export default async function handler(req, res) {
         }
 
         if (req.method === 'POST') {
-            const { id, barbeiroId, servicoId, servicoIds, data, hora, nome, tel, status = 'pendente' } = req.body || {};
+            const { id, barbeiroId, servicoId, servicoIds, data, hora, nome, tel, status = 'pendente', pacoteId: explicitPacoteId } = req.body || {};
             
             // Normalizar lista de serviços
             let normalizedServicoIds = [];
@@ -99,9 +101,22 @@ export default async function handler(req, res) {
 
             const servicosIdsJson = JSON.stringify(normalizedServicoIds);
 
+            // Vincular automaticamente ao pacote ativo do cliente (pelo WhatsApp) se não foi informado explicitamente
+            let resolvedPacoteId = explicitPacoteId !== undefined ? (explicitPacoteId || null) : null;
+            if (explicitPacoteId === undefined) {
+                if (isEditMode) {
+                    const prev = await query`SELECT pacote_id FROM agendamentos WHERE id = ${agId}`;
+                    resolvedPacoteId = prev[0]?.pacote_id || null;
+                }
+                if (!resolvedPacoteId) {
+                    const matchedPacote = await findActivePacoteByPhone(tel);
+                    if (matchedPacote) resolvedPacoteId = matchedPacote.id;
+                }
+            }
+
             await query`
-                INSERT INTO agendamentos (id, barbeiro_id, servico_id, servicos_ids, data, hora, nome, tel, status)
-                VALUES (${agId}, ${barbeiroId}, ${primaryServicoId}, ${servicosIdsJson}::jsonb, ${data}::date, ${hora}, ${nome}, ${tel}, ${status})
+                INSERT INTO agendamentos (id, barbeiro_id, servico_id, servicos_ids, data, hora, nome, tel, status, pacote_id)
+                VALUES (${agId}, ${barbeiroId}, ${primaryServicoId}, ${servicosIdsJson}::jsonb, ${data}::date, ${hora}, ${nome}, ${tel}, ${status}, ${resolvedPacoteId})
                 ON CONFLICT (id) DO UPDATE SET
                     barbeiro_id = EXCLUDED.barbeiro_id,
                     servico_id = EXCLUDED.servico_id,
@@ -110,8 +125,11 @@ export default async function handler(req, res) {
                     hora = EXCLUDED.hora,
                     nome = EXCLUDED.nome,
                     tel = EXCLUDED.tel,
-                    status = EXCLUDED.status
+                    status = EXCLUDED.status,
+                    pacote_id = EXCLUDED.pacote_id
             `;
+
+            const pacoteUpdate = await syncAgendamentoPacoteOnStatus({ agId, newStatus: status });
 
             // Disparo de notificação Push para os celulares cadastrados apenas para novos agendamentos
             if (!isEditMode) (async () => {
@@ -169,8 +187,10 @@ export default async function handler(req, res) {
                     hora, 
                     nome, 
                     tel, 
-                    status 
-                }
+                    status,
+                    pacoteId: resolvedPacoteId
+                },
+                pacoteUpdate
             });
         }
 
@@ -194,7 +214,9 @@ export default async function handler(req, res) {
                 WHERE id = ${id}
             `;
 
-            return res.status(200).json({ ok: true, id, status });
+            const pacoteUpdate = await syncAgendamentoPacoteOnStatus({ agId: id, newStatus: status });
+
+            return res.status(200).json({ ok: true, id, status, pacoteUpdate });
         }
 
         if (req.method === 'DELETE') {
@@ -207,6 +229,11 @@ export default async function handler(req, res) {
                 if (existing.length > 0 && existing[0].barbeiro_id !== auth.barbeiroId) {
                     return res.status(403).json({ ok: false, error: 'Acesso negado. Você só tem permissão de leitura nos agendamentos de outro barbeiro.' });
                 }
+            }
+
+            const agBeforeDelete = await query`SELECT pacote_id, pacote_descontado FROM agendamentos WHERE id = ${id}`;
+            if (agBeforeDelete[0]?.pacote_descontado && agBeforeDelete[0]?.pacote_id) {
+                await devolverCortePacote(agBeforeDelete[0].pacote_id);
             }
 
             await query`DELETE FROM agendamentos WHERE id = ${id}`;

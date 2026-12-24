@@ -2,6 +2,7 @@
 // Retorna o estado do sistema (barbeiros, serviços, horários, agendamentos, despesas)
 import { query, isDbConfigured } from '../lib/db.js';
 import { verifyAuth } from '../lib/authCheck.js';
+import { ensurePacotesSchema } from '../lib/pacoteHelper.js';
 
 export default async function handler(req, res) {
     // Definir headers CORS
@@ -28,12 +29,13 @@ export default async function handler(req, res) {
     const loggedBarbeiroId = isBarbeiro ? auth.barbeiroId : null;
 
     try {
+        await ensurePacotesSchema();
         // Consultar entidades básicas públicas
         const [barbeirosRows, servicos, horariosRows, agendamentosRows] = await Promise.all([
             query`SELECT id, nome, especialidade, whatsapp, foto, COALESCE(comissao_pct, 40.00)::float as "comissaoPct", senha FROM barbeiros ORDER BY created_at ASC`,
             query`SELECT id, nome, duracao, preco::float as preco FROM servicos ORDER BY created_at ASC`,
             query`SELECT barbeiro_id, dia, ativo, slots FROM horarios`,
-            query`SELECT id, barbeiro_id as "barbeiroId", servico_id as "servicoId", servicos_ids as "servicoIds", to_char(data, 'YYYY-MM-DD') as data, hora, nome, tel, status, criado_em as "criadoEm" FROM agendamentos ORDER BY data ASC, hora ASC`
+            query`SELECT id, barbeiro_id as "barbeiroId", servico_id as "servicoId", servicos_ids as "servicoIds", to_char(data, 'YYYY-MM-DD') as data, hora, nome, tel, status, criado_em as "criadoEm", pacote_id as "pacoteId", COALESCE(pacote_descontado, false) as "pacoteDescontado" FROM agendamentos ORDER BY data ASC, hora ASC`
         ]);
 
         const parseServicoIds = (sIdsRaw, sIdSingle) => {
@@ -59,6 +61,20 @@ export default async function handler(req, res) {
         let despesas = [];
         let entradas = [];
         let pagamentosComissao = [];
+        let pacotes = [];
+
+        if (isAdmin || isBarbeiro) {
+            pacotes = await query`
+                SELECT id, cliente_nome as "clienteNome", cliente_tel as "clienteTel",
+                       tipo_pacote as "tipoPacote", total_cortes as "totalCortes",
+                       cortes_usados as "cortesUsados", valor::float as valor,
+                       barbeiro_id as "barbeiroId", to_char(data_compra, 'YYYY-MM-DD') as "dataCompra",
+                       observacao as obs, entrada_id as "entradaId", status,
+                       created_at as "createdAt"
+                FROM pacotes
+                ORDER BY CASE WHEN status = 'ativo' THEN 0 ELSE 1 END ASC, created_at DESC
+            `;
+        }
 
         // Dados financeiros apenas para administrador ou barbeiro autenticado
         if (isAdmin) {
@@ -154,7 +170,8 @@ export default async function handler(req, res) {
             agendamentos,
             despesas,
             entradas,
-            pagamentosComissao
+            pagamentosComissao,
+            pacotes
         });
     } catch (error) {
         console.error('Erro ao buscar dados no Neon:', error);

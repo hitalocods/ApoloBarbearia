@@ -9,40 +9,41 @@
     <meta http-equiv="Expires" content="0">
     <title>Apolo Barbearia — Painel Administrativo</title>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0c0a08">
+    <meta name="theme-color" content="#F4F7FA">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Apolo Admin">
     <link rel="apple-touch-icon" href="/logoapolo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --ink: #0c0a08;
-            --panel: #161209;
-            --panel-2: #1e1810;
-            --panel-3: #241d12;
-            --brass: #c9a227;
-            --brass-2: #e8c868;
-            --brass-dim: rgba(201, 162, 39, 0.35);
-            --cream: #f3ead9;
-            --cream-dim: rgba(243, 234, 217, 0.58);
-            --cream-faint: rgba(243, 234, 217, 0.32);
-            --olive: #333f28;
-            --olive-2: #465430;
-            --line: rgba(243, 234, 217, 0.13);
-            --danger: #b6543f;
-            --danger-bg: rgba(182, 84, 63, 0.15);
-            --success: #5c7f4f;
-            --font-display: 'Fraunces', serif;
-            --font-body: 'Work Sans', sans-serif;
+            --ink: #F4F7FA;
+            --panel: #FFFFFF;
+            --panel-2: #F1F5F9;
+            --panel-3: #E2E8F0;
+            --brass: #0F172A;
+            --brass-2: #1E293B;
+            --brass-dim: #CBD5E1;
+            --cream: #0F172A;
+            --cream-dim: #64748B;
+            --cream-faint: #94A3B8;
+            --olive: #F0FDF4;
+            --olive-2: #16A34A;
+            --line: #E2E8F0;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --success: #16A34A;
+            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'IBM Plex Mono', monospace;
-            --radius: 16px;
-            --radius-sm: 10px;
-            --radius-lg: 24px;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 14px;
         }
 
         * {
@@ -305,7 +306,7 @@
         .cloud-pill.connected {
             border-color: rgba(92, 127, 79, 0.5);
             background: rgba(92, 127, 79, 0.15);
-            color: #9cd488;
+            color: #15803D;
         }
 
         .cloud-pill.connected .dot {
@@ -477,7 +478,7 @@
         .icon-btn.del:hover {
             border-color: var(--danger);
             background: var(--danger-bg);
-            color: #ff8b73;
+            color: #DC2626;
         }
 
         .badge {
@@ -492,7 +493,7 @@
 
         .badge.ok {
             background: rgba(92, 127, 79, .2);
-            color: #9cd488;
+            color: #15803D;
             border: 1px solid rgba(92, 127, 79, .4);
         }
 
@@ -504,7 +505,7 @@
 
         .badge.cancel {
             background: rgba(182, 84, 63, .2);
-            color: #ff8b73;
+            color: #DC2626;
             border: 1px solid rgba(182, 84, 63, .4);
         }
 
@@ -1789,9 +1790,9 @@
             font-weight: 600;
         }
         .fat-ticket-badge.status-pendente { background: rgba(69, 123, 157, 0.15); color: #a8dadc; border: 1px solid rgba(69, 123, 157, 0.3); }
-        .fat-ticket-badge.status-concluido { background: rgba(92, 127, 79, 0.15); color: #9cd488; border: 1px solid rgba(92, 127, 79, 0.3); }
+        .fat-ticket-badge.status-concluido { background: rgba(92, 127, 79, 0.15); color: #15803D; border: 1px solid rgba(92, 127, 79, 0.3); }
         .fat-ticket-badge.status-parcial { background: rgba(201, 162, 39, 0.15); color: var(--brass-2); border: 1px solid rgba(201, 162, 39, 0.3); }
-        .fat-ticket-badge.status-cancelado { background: rgba(182, 84, 63, 0.15); color: #ff8b73; border: 1px solid rgba(182, 84, 63, 0.3); }
+        .fat-ticket-badge.status-cancelado { background: rgba(182, 84, 63, 0.15); color: #DC2626; border: 1px solid rgba(182, 84, 63, 0.3); }
 
         /* Bottom Fixed Drawer */
         .fat-bottom-drawer {
@@ -2026,7 +2027,7 @@
         }
 
         .comissao-metric-val.bruto { color: var(--cream); }
-        .comissao-metric-val.comissao { color: #9cd488; }
+        .comissao-metric-val.comissao { color: #15803D; }
         .comissao-metric-val.liquido { color: var(--brass-2); }
         .comissao-metric-val.qty { color: var(--cream-dim); }
 
@@ -2136,6 +2137,810 @@
             .comissao-mobile-list { display: none !important; }
             table.data-table th, table.data-table td { color: #000 !important; border-bottom: 1px solid #ccc !important; }
         }
+
+        /* ==========================================================================
+           UX ABACATE PAY + BRANCO GELO — CLEAN SAAS OVERRIDE
+           ========================================================================== */
+        body {
+            background: #F4F7FA !important;
+            color: #0F172A !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: #0F172A;
+            color: #FFFFFF;
+        }
+
+        .eyebrow {
+            font-family: 'Inter', sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.06em !important;
+            color: #64748B !important;
+        }
+
+        /* Topnav minimalista */
+        .topnav {
+            background: #FFFFFF !important;
+            backdrop-filter: none !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+            padding: 10px 24px !important;
+            box-shadow: none !important;
+        }
+
+        .brand-logo {
+            width: 36px !important;
+            height: 36px !important;
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: none !important;
+            background: #FFFFFF !important;
+        }
+
+        .brand-name {
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 16px !important;
+            color: #0F172A !important;
+            letter-spacing: -0.02em !important;
+        }
+
+        .brand-name b {
+            font-style: normal !important;
+            font-weight: 500 !important;
+            color: #64748B !important;
+        }
+
+        .brand-sub {
+            font-family: 'Inter', sans-serif !important;
+            font-size: 11px !important;
+            color: #64748B !important;
+            text-transform: none !important;
+            letter-spacing: 0 !important;
+        }
+
+        .mobile-menu-btn {
+            background: #F8FAFC !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 8px !important;
+        }
+
+        .mobile-menu-btn span {
+            background: #0F172A !important;
+        }
+
+        /* Sidebar estilo AbacatePay */
+        .admin-side {
+            background: #FFFFFF !important;
+            border-right: 1px solid #E2E8F0 !important;
+            padding: 16px 12px !important;
+        }
+
+        .admin-side .tab,
+        .mobile-tab {
+            border-radius: 8px !important;
+            padding: 9px 12px !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            color: #475569 !important;
+            border: 1px solid transparent !important;
+            background: transparent !important;
+            transition: background-color 0.15s ease, color 0.15s ease !important;
+        }
+
+        .admin-side .tab:hover,
+        .mobile-tab:hover {
+            background: #F1F5F9 !important;
+            color: #0F172A !important;
+        }
+
+        .admin-side .tab.active,
+        .mobile-tab.active {
+            background: #0F172A !important;
+            color: #FFFFFF !important;
+            font-weight: 600 !important;
+            border-color: #0F172A !important;
+            box-shadow: none !important;
+        }
+
+        .mobile-nav-drawer {
+            background: #FFFFFF !important;
+            border-right: 1px solid #E2E8F0 !important;
+            box-shadow: none !important;
+            visibility: hidden;
+        }
+
+        .mobile-nav-drawer.open {
+            box-shadow: 4px 0 24px rgba(15, 23, 42, 0.14) !important;
+            visibility: visible;
+        }
+
+        .mobile-drawer-header {
+            border-bottom: 1px solid #E2E8F0 !important;
+        }
+
+        .drawer-title {
+            color: #0F172A !important;
+            font-weight: 700 !important;
+        }
+
+        .drawer-close-btn {
+            background: #F1F5F9 !important;
+            color: #0F172A !important;
+            border: 1px solid #E2E8F0 !important;
+        }
+
+        .mobile-drawer-footer {
+            border-top: 1px solid #E2E8F0 !important;
+        }
+
+        /* Área principal */
+        .admin-main {
+            background: #F4F7FA !important;
+        }
+
+        /* Cards e superfícies limpas com sombra quase nula */
+        .panel-box,
+        .kpi,
+        .stat-card,
+        .fat-kpi-card,
+        .fat-card,
+        .fat-section-card,
+        .comissao-kpi-card,
+        .comissao-card,
+        .comissao-mobile-item,
+        .dash-card,
+        .modal,
+        .login-box,
+        .timeline-container,
+        .timeline-wrapper,
+        .agenda-header-card,
+        .day-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+            color: #0F172A !important;
+        }
+
+        .login-box {
+            max-width: 400px !important;
+            padding: 36px 28px !important;
+        }
+
+        .login-box h2 {
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.02em !important;
+            color: #0F172A !important;
+        }
+
+        .login-box p {
+            color: #64748B !important;
+        }
+
+        /* Botões estilo AbacatePay (pill limpo) */
+        .btn {
+            background: #0F172A !important;
+            color: #FFFFFF !important;
+            border: 1px solid #0F172A !important;
+            border-radius: 9999px !important;
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+            transition: background-color 0.15s ease, border-color 0.15s ease !important;
+        }
+
+        .btn:hover {
+            background: #1E293B !important;
+            border-color: #1E293B !important;
+            transform: none !important;
+        }
+
+        .btn.ghost {
+            background: #FFFFFF !important;
+            color: #0F172A !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+
+        .btn.ghost:hover {
+            background: #F1F5F9 !important;
+            border-color: #94A3B8 !important;
+            color: #0F172A !important;
+        }
+
+        .btn.danger {
+            background: #DC2626 !important;
+            border-color: #DC2626 !important;
+            color: #FFFFFF !important;
+        }
+
+        .btn.danger:hover {
+            background: #B91C1C !important;
+            border-color: #B91C1C !important;
+        }
+
+        .icon-btn {
+            background: #F8FAFC !important;
+            color: #475569 !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 8px !important;
+        }
+
+        .icon-btn:hover {
+            background: #EBF0F5 !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+
+        .icon-btn.del:hover {
+            background: #FEF2F2 !important;
+            color: #DC2626 !important;
+            border-color: #FECACA !important;
+        }
+
+        /* Filtros em pílula estilo AbacatePay */
+        .fat-period-btn,
+        .comissao-period-btn,
+        .dash-period-btn,
+        .filter-pill,
+        .chip-btn {
+            background: #FFFFFF !important;
+            color: #475569 !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 9999px !important;
+            font-weight: 500 !important;
+        }
+
+        .fat-period-btn:hover,
+        .comissao-period-btn:hover,
+        .dash-period-btn:hover {
+            border-color: #CBD5E1 !important;
+            color: #0F172A !important;
+        }
+
+        .fat-period-btn.active,
+        .comissao-period-btn.active,
+        .dash-period-btn.active {
+            background: #EBF0F5 !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+
+        /* Inputs e Selects padronizados (8px) */
+        input,
+        select,
+        textarea {
+            background: #FFFFFF !important;
+            color: #0F172A !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 8px !important;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #0F172A !important;
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08) !important;
+            outline: none !important;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94A3B8 !important;
+        }
+
+        /* Tabelas limpas */
+        table.data-table {
+            border-collapse: collapse;
+        }
+
+        table.data-table th {
+            background: #F8FAFC !important;
+            color: #64748B !important;
+            font-weight: 600 !important;
+            font-size: 11.5px !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+        }
+
+        table.data-table td {
+            color: #0F172A !important;
+            border-bottom: 1px solid #F1F5F9 !important;
+        }
+
+        table.data-table tbody tr:hover {
+            background: #F8FAFC !important;
+        }
+
+        /* Banners de notificação e avisos em modo claro */
+        .push-notification-banner {
+            background: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #0F172A !important;
+        }
+
+        #newAgReadOnlyBanner {
+            background: #F1F5F9 !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #0F172A !important;
+        }
+
+        /* Cloud Pills */
+        .cloud-pill {
+            background: #F8FAFC !important;
+            border: 1px solid #E2E8F0 !important;
+            color: #475569 !important;
+            border-radius: 9999px !important;
+        }
+
+        .cloud-pill.online {
+            background: #F0FDF4 !important;
+            border-color: #BBF7D0 !important;
+            color: #15803D !important;
+        }
+
+        .cloud-pill.online .dot {
+            background: #16A34A !important;
+        }
+
+        /* Agenda Timeline (Light Mode Clean) */
+        .timeline-wrapper {
+            min-height: 1812px !important; /* 44px cabeçalho + 13 horas * 136px */
+        }
+
+        .timeline-hours {
+            background: #F8FAFC !important;
+            border-right: 1px solid #E2E8F0 !important;
+            box-shadow: none !important;
+            width: 52px !important;
+            padding-top: 44px !important;
+        }
+
+        .timeline-grid-lines {
+            top: 44px !important;
+        }
+
+        .timeline-grid-line {
+            height: 136px !important;
+            border-bottom: 1px dashed #E2E8F0 !important;
+        }
+
+        .timeline-hour-slot {
+            height: 136px !important;
+            color: #64748B !important;
+            border-bottom: 1px dotted #E2E8F0 !important;
+        }
+
+        .timeline-lane {
+            background: #FFFFFF !important;
+            border-left: none !important;
+            border-right: 1px solid #E2E8F0 !important;
+        }
+
+        .timeline-lane-header {
+            height: 44px !important;
+            padding: 0 8px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-sizing: border-box !important;
+            background: #F8FAFC !important;
+            color: #0F172A !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+            box-shadow: none !important;
+            font-weight: 700 !important;
+        }
+
+        .agenda-day-badge {
+            background: #FFFFFF !important;
+            color: #0F172A !important;
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        .agenda-nav-btn {
+            background: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #0F172A !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12) !important;
+        }
+
+        .agenda-nav-btn:hover {
+            background: #0F172A !important;
+            color: #FFFFFF !important;
+            border-color: #0F172A !important;
+        }
+
+        .timeline-block {
+            border-radius: 8px !important;
+            padding: 6px 9px !important;
+            line-height: 1.25 !important;
+            justify-content: center !important;
+            gap: 3px !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+            border: 1px solid #E2E8F0 !important;
+            border-left-width: 4px !important;
+            color: #0F172A !important;
+        }
+
+        .timeline-block .tb-top,
+        .timeline-block .tb-bottom {
+            margin: 0 !important;
+            line-height: 1.25 !important;
+        }
+
+        .timeline-block:hover {
+            filter: none !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+        }
+
+        .timeline-block .tb-title {
+            color: #0F172A !important;
+            font-size: 12.5px !important;
+        }
+
+        .timeline-block .tb-desc {
+            color: #475569 !important;
+            font-size: 11px !important;
+        }
+
+        .timeline-block .tb-time-badge {
+            background: rgba(15, 23, 42, 0.08) !important;
+            color: #0F172A !important;
+            font-size: 10.5px !important;
+            padding: 2px 6px !important;
+        }
+
+        .timeline-block .tb-price {
+            color: #0F172A !important;
+            font-size: 11.5px !important;
+        }
+
+        @media(max-width: 640px) {
+            .topnav {
+                padding: 8px 12px !important;
+                gap: 6px !important;
+            }
+            .topnav .brand {
+                gap: 8px !important;
+                min-width: 0 !important;
+            }
+            .topnav .brand-name {
+                font-size: 14.5px !important;
+                white-space: nowrap !important;
+            }
+            .topnav .brand-name b {
+                display: none !important;
+            }
+            .topnav .brand-sub {
+                font-size: 10px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                max-width: 110px !important;
+            }
+            .topnav #userProfileBadge {
+                display: none !important;
+            }
+            .topnav .nav-actions .btn.small {
+                padding: 6px 10px !important;
+                font-size: 11.5px !important;
+            }
+            .admin-main {
+                padding: 12px 8px !important;
+            }
+            .timeline-hours {
+                width: 44px !important;
+            }
+            .timeline-hour-slot {
+                font-size: 10px !important;
+                padding: 6px 4px !important;
+            }
+            .timeline-lane {
+                min-width: 215px !important;
+            }
+            .timeline-block {
+                padding: 6px 8px !important;
+                left: 4px !important;
+                right: 4px !important;
+            }
+        }
+
+        .timeline-block.status-pendente {
+            background: #EFF6FF !important;
+            border-color: #BFDBFE !important;
+            border-left-color: #2563EB !important;
+        }
+
+        .timeline-block.status-concluido {
+            background: #F0FDF4 !important;
+            border-color: #BBF7D0 !important;
+            border-left-color: #16A34A !important;
+        }
+
+        .timeline-block.status-parcial {
+            background: #FFFBEB !important;
+            border-color: #FDE68A !important;
+            border-left-color: #D97706 !important;
+        }
+
+        .timeline-block.status-cancelado {
+            background: #FEF2F2 !important;
+            border-color: #FECACA !important;
+            border-left-color: #DC2626 !important;
+        }
+
+        /* Status Badges legíveis no branco gelo */
+        .status-badge,
+        .fat-ticket-badge {
+            border-radius: 9999px !important;
+            font-weight: 600 !important;
+        }
+
+        .fat-ticket-badge.status-pendente,
+        .badge.pendente {
+            background: #EFF6FF !important;
+            color: #1D4ED8 !important;
+            border: 1px solid #BFDBFE !important;
+        }
+
+        .fat-ticket-badge.status-concluido,
+        .badge.concluido,
+        .badge.confirmado {
+            background: #F0FDF4 !important;
+            color: #15803D !important;
+            border: 1px solid #BBF7D0 !important;
+        }
+
+        .fat-ticket-badge.status-parcial,
+        .badge.parcial {
+            background: #FFFBEB !important;
+            color: #B45309 !important;
+            border: 1px solid #FDE68A !important;
+        }
+
+        .fat-ticket-badge.status-cancelado,
+        .badge.cancelado {
+            background: #FEF2F2 !important;
+            color: #B91C1C !important;
+            border: 1px solid #FECACA !important;
+        }
+
+        /* Modal backdrop & Toast */
+        .modal-overlay {
+            background: rgba(15, 23, 42, 0.45) !important;
+            backdrop-filter: blur(4px) !important;
+        }
+
+        .toast {
+            background: #0F172A !important;
+            color: #FFFFFF !important;
+            border-radius: 9999px !important;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18) !important;
+        }
+
+        /* Horários slots */
+        .slot-chip {
+            background: #FFFFFF !important;
+            color: #0F172A !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 8px !important;
+        }
+
+        .slot-chip.active,
+        .slot-chip.selected {
+            background: #0F172A !important;
+            color: #FFFFFF !important;
+            border-color: #0F172A !important;
+        }
+
+        /* Pacotes de Cortes — AbacatePay UX */
+        .pacote-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .pacote-kpi-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        .pacote-kpi-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #64748B;
+            margin-bottom: 6px;
+        }
+        .pacote-kpi-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+        }
+        .pacote-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .pacote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 12px;
+        }
+        .pacote-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        .pacote-card.finalizado {
+            opacity: 0.72;
+            background: #F8FAFC;
+        }
+        .pacote-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .pacote-client-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0F172A;
+            line-height: 1.25;
+        }
+        .pacote-client-tel {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: #64748B;
+            margin-top: 2px;
+        }
+        .pacote-countdown-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .pacote-countdown-pill.ativo {
+            background: #F0FDF4;
+            color: #15803D;
+            border: 1px solid #BBF7D0;
+        }
+        .pacote-countdown-pill.ultimo {
+            background: #FFFBEB;
+            color: #B45309;
+            border: 1px solid #FDE68A;
+        }
+        .pacote-countdown-pill.concluido {
+            background: #F1F5F9;
+            color: #64748B;
+            border: 1px solid #E2E8F0;
+        }
+        .pacote-segments {
+            display: grid;
+            gap: 5px;
+            margin: 2px 0;
+        }
+        .pacote-seg {
+            height: 7px;
+            border-radius: 9999px;
+            background: #E2E8F0;
+            transition: background-color 0.2s ease;
+        }
+        .pacote-seg.usado {
+            background: #0F172A;
+        }
+        .pacote-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #64748B;
+        }
+        .pacote-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            border-top: 1px solid #F1F5F9;
+        }
+        .pacote-preset-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .pacote-preset-btn {
+            background: #F8FAFC !important;
+            border: 1.5px solid #CBD5E1 !important;
+            border-radius: 10px !important;
+            padding: 10px 12px !important;
+            text-align: left !important;
+            color: #0F172A !important;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .pacote-preset-btn:hover {
+            border-color: #0F172A !important;
+            background: #F1F5F9 !important;
+        }
+        .pacote-badge-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: #F0FDF4;
+            color: #15803D;
+            border: 1px solid #BBF7D0;
+            white-space: nowrap;
+        }
+        #pacoteStatusFilters .dash-period-btn {
+            padding: 7px 14px !important;
+            font-size: 12.5px !important;
+            line-height: 1.2 !important;
+        }
+
+        @media(max-width: 640px) {
+            .pacote-kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            .pacote-kpi-card {
+                padding: 12px 14px;
+            }
+            .pacote-kpi-card:nth-child(3) {
+                grid-column: 1 / -1;
+            }
+            .pacote-kpi-label {
+                font-size: 11px;
+                margin-bottom: 4px;
+            }
+            .pacote-kpi-value {
+                font-size: 20px;
+            }
+            .pacote-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            #pacoteSearchInput {
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 10px 12px !important;
+            }
+            .pacote-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .pacote-card {
+                padding: 14px;
+            }
+            .pacote-preset-row {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -2181,6 +2986,9 @@
             </div>
             <div class="mobile-tab" data-pane="agendamentos" onclick="switchPane('agendamentos')">
                 <span class="m-icon">📋</span> <span class="m-label">Atendimentos</span>
+            </div>
+            <div class="mobile-tab" data-pane="pacotes" onclick="switchPane('pacotes')">
+                <span class="m-icon">🎟️</span> <span class="m-label">Pacotes</span>
             </div>
             <div class="mobile-tab" data-pane="barbeiros" onclick="switchPane('barbeiros')">
                 <span class="m-icon">✂️</span> <span class="m-label">Barbeiros</span>
@@ -2240,6 +3048,7 @@
             <div class="tab active" data-pane="dashboard">📊 Dashboard</div>
             <div class="tab" data-pane="agenda">📅 Agenda</div>
             <div class="tab" data-pane="agendamentos">📋 Atendimentos</div>
+            <div class="tab" data-pane="pacotes">🎟️ Pacotes</div>
             <div class="tab" data-pane="barbeiros">✂️ Barbeiros</div>
             <div class="tab" data-pane="servicos">💇 Serviços</div>
             <div class="tab" data-pane="horarios">⏰ Horários</div>
@@ -2443,6 +3252,43 @@
                     <button class="agenda-nav-btn" onclick="changeAgendaDay(-1)" title="Dia Anterior">◀</button>
                     <button class="agenda-nav-btn" onclick="changeAgendaDay(1)" title="Próximo Dia">▶</button>
                 </div>
+            </div>
+
+            <!-- PACOTES DE CORTES -->
+            <div class="admin-pane" id="pane-pacotes">
+                <div class="toolbar">
+                    <div>
+                        <div class="eyebrow">Fidelidade &amp; Controle</div>
+                        <h2 style="font-family:var(--font-display); font-size:24px; margin-top:2px;">Pacotes de Cortes</h2>
+                    </div>
+                    <button class="btn small" onclick="openPacoteModal()">+ Novo Pacote</button>
+                </div>
+
+                <div class="pacote-kpi-grid">
+                    <div class="pacote-kpi-card">
+                        <div class="pacote-kpi-label">Pacotes Ativos</div>
+                        <div class="pacote-kpi-value" id="pacoteKpiAtivos">0</div>
+                    </div>
+                    <div class="pacote-kpi-card">
+                        <div class="pacote-kpi-label">Cortes Restantes (Total)</div>
+                        <div class="pacote-kpi-value" id="pacoteKpiRestantes">0</div>
+                    </div>
+                    <div class="pacote-kpi-card">
+                        <div class="pacote-kpi-label">Vendido em Pacotes</div>
+                        <div class="pacote-kpi-value" id="pacoteKpiReceita" style="color:#15803D;">R$ 0,00</div>
+                    </div>
+                </div>
+
+                <div class="pacote-toolbar">
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;" id="pacoteStatusFilters">
+                        <button class="dash-period-btn active" onclick="setPacoteFilter('ativo', this)">Ativos</button>
+                        <button class="dash-period-btn" onclick="setPacoteFilter('concluido', this)">Finalizados</button>
+                        <button class="dash-period-btn" onclick="setPacoteFilter('todos', this)">Todos</button>
+                    </div>
+                    <input id="pacoteSearchInput" type="search" placeholder="Buscar cliente ou WhatsApp..." oninput="renderPacotes()" style="min-width:220px; padding:8px 12px; font-size:13px;">
+                </div>
+
+                <div class="pacote-grid" id="pacotesGrid"></div>
             </div>
 
             <!-- BARBEIROS -->
@@ -2787,7 +3633,7 @@
                     </div>
                     <div class="stat-card">
                         <div class="label">Total Comissões</div>
-                        <div class="value" id="comissaoKpiComissao" style="color:#9cd488;">R$ 0,00</div>
+                        <div class="value" id="comissaoKpiComissao" style="color:#15803D;">R$ 0,00</div>
                     </div>
                     <div class="stat-card">
                         <div class="label">Líquido Barbearia</div>
@@ -3000,6 +3846,12 @@
                 </div>
             </div>
             <div class="field">
+                <label>Vincular a Pacote de Cortes (Opcional)</label>
+                <select id="newAgPacote">
+                    <option value="">Sem pacote (cobrança avulsa)</option>
+                </select>
+            </div>
+            <div class="field">
                 <label>Serviços a Realizar (Toque para selecionar)</label>
                 <div id="newAgServicosList" class="admin-svc-checklist"></div>
                 <div id="newAgServicosSummary" class="admin-svc-summary-box">
@@ -3013,6 +3865,78 @@
                     <button class="btn ghost small" onclick="closeModal('modalCriarAgendamento')">Fechar</button>
                     <button class="btn small" id="btnSaveAgendamento" onclick="saveManualAgendamento()">Salvar Agendamento</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalPacote">
+        <div class="modal" style="max-width:480px;">
+            <h3 id="modalPacoteTitle">Novo Pacote de Cortes</h3>
+            <input type="hidden" id="pacoteId">
+
+            <div class="pacote-preset-row">
+                <button type="button" class="pacote-preset-btn" onclick="applyPacotePreset('4 Cortes', 4, 90)">
+                    <div style="font-weight:700; font-size:13.5px;">✂️ 4 Cortes</div>
+                    <div style="font-size:12px; color:#64748B; margin-top:2px;">R$ 90,00 • 4 atendimentos</div>
+                </button>
+                <button type="button" class="pacote-preset-btn" onclick="applyPacotePreset('4 Cortes + Barba', 4, 150)">
+                    <div style="font-weight:700; font-size:13.5px;">💈 4 Cortes + Barba</div>
+                    <div style="font-size:12px; color:#64748B; margin-top:2px;">R$ 150,00 • 4 atendimentos</div>
+                </button>
+            </div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label>Nome do Cliente</label>
+                    <input id="pacoteClienteNome" placeholder="Ex: João Silva">
+                </div>
+                <div class="field">
+                    <label>WhatsApp (para desconto automático)</label>
+                    <input id="pacoteClienteTel" placeholder="Ex: 86999999999">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label>Descrição do Pacote</label>
+                    <input id="pacoteTipo" value="4 Cortes" placeholder="Ex: 4 Cortes">
+                </div>
+                <div class="field">
+                    <label>Qtd. de Cortes</label>
+                    <input id="pacoteTotal" type="number" min="1" max="50" value="4">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label>Valor do Pacote (R$)</label>
+                    <input id="pacoteValor" type="number" step="0.01" min="0" value="90">
+                </div>
+                <div class="field">
+                    <label>Barbeiro Responsável</label>
+                    <select id="pacoteBarbeiro"></select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label>Data da Compra</label>
+                    <input id="pacoteDataCompra" type="date">
+                </div>
+                <div class="field">
+                    <label>Cortes já usados</label>
+                    <input id="pacoteUsados" type="number" min="0" value="0">
+                </div>
+            </div>
+            <div class="field">
+                <label>Observação (Opcional)</label>
+                <input id="pacoteObs" placeholder="Ex: Pago no Pix">
+            </div>
+            <div id="pacoteLancarFinWrap" style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; color:#0F172A;">
+                <input type="checkbox" id="pacoteLancarFin" checked style="width:16px; height:16px; cursor:pointer;">
+                <label for="pacoteLancarFin" style="margin:0; cursor:pointer; text-transform:none; letter-spacing:0; font-size:13px; color:#0F172A;">Lançar valor no Faturamento automaticamente</label>
+            </div>
+
+            <div class="modal-actions" style="margin-top:18px;">
+                <button class="btn ghost small" onclick="closeModal('modalPacote')">Cancelar</button>
+                <button class="btn small" onclick="savePacote()">Salvar Pacote</button>
             </div>
         </div>
     </div>
@@ -3067,7 +3991,8 @@
             agendamentos: [],
             despesas: [],
             entradas: [],
-            pagamentosComissao: []
+            pagamentosComissao: [],
+            pacotes: []
         };
 
         let finFilter = {
@@ -3109,8 +4034,29 @@
             return [];
         }
 
+        function normalizePhoneTail(tel) {
+            const digits = String(tel || '').replace(/\D/g, '');
+            return digits.length >= 8 ? digits.slice(-8) : digits;
+        }
+
+        function findPacoteForAgendamento(ag) {
+            if (!ag || !Array.isArray(state.pacotes) || !state.pacotes.length) return null;
+            if (ag.pacoteId) {
+                const byId = state.pacotes.find(p => p.id === ag.pacoteId);
+                if (byId) return byId;
+            }
+            const tail = normalizePhoneTail(ag.tel);
+            if (tail && tail.length >= 8) {
+                const byPhone = state.pacotes.find(p => p.status === 'ativo' && Number(p.cortesUsados || 0) < Number(p.totalCortes || 4) && normalizePhoneTail(p.clienteTel) === tail);
+                if (byPhone) return byPhone;
+            }
+            return null;
+        }
+
         function getAgendamentoTotalPrice(ag) {
             if (!ag) return 0;
+            // Cortes vinculados a pacote pré-pago não somam cobrança duplicada no faturamento
+            if (ag.pacoteId || ag.pacoteDescontado) return 0;
             const svcs = getAgendamentoServices(ag);
             if (svcs.length > 0) {
                 return svcs.reduce((sum, s) => sum + Number(s.preco || 0), 0);
@@ -3597,7 +4543,8 @@
                         agendamentos: fetchedAgendamentos,
                         despesas: apiRes.despesas || [],
                         entradas: apiRes.entradas || [],
-                        pagamentosComissao: apiRes.pagamentosComissao || []
+                        pagamentosComissao: apiRes.pagamentosComissao || [],
+                        pacotes: apiRes.pacotes || []
                     };
                     cloudConfig.isNeonConnected = true;
                     loadedFromDb = true;
@@ -3783,6 +4730,7 @@
                 dashboard: 'Dashboard',
                 agenda: 'Agenda Diária',
                 agendamentos: 'Atendimentos & Cortes',
+                pacotes: 'Pacotes de Cortes',
                 barbeiros: 'Barbeiros',
                 servicos: 'Serviços',
                 horarios: 'Horários',
@@ -4312,12 +5260,27 @@
                     return;
                 }
                 ag.status = status;
+                let pacoteMsg = '';
                 if (cloudConfig.isNeonConnected) {
-                    try { await apiFetch('/api/agendamentos', 'PATCH', { id, status }); } catch (e) {}
+                    try {
+                        const res = await apiFetch('/api/agendamentos', 'PATCH', { id, status });
+                        if (res && res.pacoteUpdate && res.pacoteUpdate.pacote) {
+                            const p = res.pacoteUpdate.pacote;
+                            const rest = Math.max(0, Number(p.totalCortes) - Number(p.cortesUsados));
+                            if (res.pacoteUpdate.action === 'descontado') {
+                                pacoteMsg = rest > 0
+                                    ? ` • 🎟️ Pacote: faltam ${rest} de ${p.totalCortes} cortes`
+                                    : ` • 🎟️ Pacote concluído (0 restantes)!`;
+                            } else if (res.pacoteUpdate.action === 'devolvido') {
+                                pacoteMsg = ` • 🎟️ Corte devolvido ao pacote (${rest}/${p.totalCortes} rest.)`;
+                            }
+                            await loadState();
+                        }
+                    } catch (e) {}
                 }
                 await persist();
-                renderAgendamentos(); renderDashboard();
-                toast('Status atualizado');
+                renderAgendamentos(); renderDashboard(); renderAgendaTimeline(); renderPacotes();
+                toast('Status atualizado' + pacoteMsg);
             }
         }
 
@@ -4505,8 +5468,8 @@
                 
                 const canvasCtx = ctx.getContext('2d');
                 const gradient = canvasCtx.createLinearGradient(0, 0, 0, 200);
-                gradient.addColorStop(0, 'rgba(201, 162, 39, 0.3)');
-                gradient.addColorStop(1, 'rgba(22, 18, 9, 0.0)');
+                gradient.addColorStop(0, 'rgba(15, 23, 42, 0.14)');
+                gradient.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
 
                 myDashChart = new Chart(ctx, {
                     type: 'line',
@@ -4515,13 +5478,15 @@
                         datasets: [{
                             label: 'Faturamento',
                             data: faturamentoPorMes,
-                            borderColor: '#c9a227',
-                            borderWidth: 3,
+                            borderColor: '#0F172A',
+                            borderWidth: 2.5,
                             backgroundColor: gradient,
                             fill: true,
-                            tension: 0.4, // Spline curva suave
-                            pointBackgroundColor: '#e8c868',
-                            pointHoverRadius: 7,
+                            tension: 0.35,
+                            pointBackgroundColor: '#0F172A',
+                            pointBorderColor: '#FFFFFF',
+                            pointBorderWidth: 2,
+                            pointHoverRadius: 6,
                             pointRadius: 4
                         }]
                     },
@@ -4531,6 +5496,11 @@
                         plugins: {
                             legend: { display: false },
                             tooltip: {
+                                backgroundColor: '#0F172A',
+                                titleColor: '#FFFFFF',
+                                bodyColor: '#FFFFFF',
+                                padding: 10,
+                                cornerRadius: 8,
                                 callbacks: {
                                     label: function(context) {
                                         return brl(context.parsed.y);
@@ -4540,15 +5510,17 @@
                         },
                         scales: {
                             y: {
-                                grid: { color: 'rgba(243, 234, 217, 0.05)' },
+                                grid: { color: '#E2E8F0' },
+                                border: { display: false },
                                 ticks: {
-                                    color: 'rgba(243, 234, 217, 0.6)',
+                                    color: '#64748B',
                                     callback: function(value) { return 'R$ ' + value; }
                                 }
                             },
                             x: {
                                 grid: { display: false },
-                                ticks: { color: 'rgba(243, 234, 217, 0.6)' }
+                                border: { display: false },
+                                ticks: { color: '#64748B' }
                             }
                         }
                     }
@@ -4591,7 +5563,7 @@
                 tblSemanal.innerHTML = diasLabels.map((label, idx) => `
                     <tr>
                         <td><b>${label}</b><br><small style="color:var(--cream-dim);">${new Date(diasSemanaList[idx] + 'T00:00:00').toLocaleDateString('pt-BR')}</small></td>
-                        <td style="font-family:var(--font-mono); color:#9cd488; font-weight:600;">${brl(faturamentoSemana[idx])}</td>
+                        <td style="font-family:var(--font-mono); color:#15803D; font-weight:600;">${brl(faturamentoSemana[idx])}</td>
                         <td style="font-family:var(--font-mono);">${atendimentosSemana[idx]}</td>
                     </tr>
                 `).join('');
@@ -4737,8 +5709,9 @@
 
             const startHour = 8;  // 08:00
             const endHour = 20;    // 20:00
-            const HOUR_HEIGHT = 110; // 110px por hora (1 min = 1.833px)
-            const MIN_BLOCK_HEIGHT = 38; // Garante visualização confortável de nome, hora e serviço
+            const HEADER_OFFSET = 44; // Espaço exato do cabeçalho do barbeiro para não tampar 08:00
+            const HOUR_HEIGHT = 136; // 136px por hora para exibir todos os detalhes do card no mobile sem cortar
+            const MIN_BLOCK_HEIGHT = 56; // Garante visualização completa de nome, hora, serviço e preço
 
             const hoursList = document.getElementById('timelineHoursList');
             if (hoursList) {
@@ -4773,7 +5746,7 @@
                     const nowH = now.getHours();
                     const nowM = now.getMinutes();
                     if (nowH >= startHour && nowH <= endHour) {
-                        const topPx = (nowH - startHour) * HOUR_HEIGHT + (nowM * (HOUR_HEIGHT / 60));
+                        const topPx = HEADER_OFFSET + (nowH - startHour) * HOUR_HEIGHT + (nowM * (HOUR_HEIGHT / 60));
                         nowLineHTML = `<div class="timeline-now-line" style="top: ${topPx}px;"></div>`;
                     }
                 }
@@ -4790,9 +5763,17 @@
                         const duracao = getAgendamentoTotalDuration(a);
                         const svcNome = getAgendamentoServicesNames(a);
                         const precoVal = getAgendamentoTotalPrice(a);
+                        const pac = findPacoteForAgendamento(a);
+                        let priceLabelHTML = brl(precoVal);
+                        if (pac) {
+                            const rest = Math.max(0, Number(pac.totalCortes || 4) - Number(pac.cortesUsados || 0));
+                            priceLabelHTML = rest === 0
+                                ? `<span class="pacote-badge-inline">🎟️ Pacote</span>`
+                                : `<span class="pacote-badge-inline">🎟️ ${rest}/${pac.totalCortes} rest.</span>`;
+                        }
                         
                         const [h, m] = a.hora.split(':').map(Number);
-                        const topPx = (h - startHour) * HOUR_HEIGHT + (m * (HOUR_HEIGHT / 60));
+                        const topPx = HEADER_OFFSET + (h - startHour) * HOUR_HEIGHT + (m * (HOUR_HEIGHT / 60));
                         const duracaoPx = duracao * (HOUR_HEIGHT / 60);
                         // Subtrai 3px para dar respiro entre cards consecutivos e evitar empilhamento colado
                         const heightPx = Math.max(duracaoPx - 3, MIN_BLOCK_HEIGHT);
@@ -4809,7 +5790,7 @@
                                 </div>
                                 <div class="tb-bottom">
                                     <span class="tb-desc">${svcNome}</span>
-                                    <span class="tb-price">${brl(precoVal)}</span>
+                                    <span class="tb-price">${priceLabelHTML}</span>
                                 </div>
                             </div>
                         `;
@@ -4853,7 +5834,7 @@
             if (clickY < 0) return;
 
             const startHour = 8;
-            const HOUR_HEIGHT = 110;
+            const HOUR_HEIGHT = 136;
             const minutesFromStart = clickY / (HOUR_HEIGHT / 60);
             const totalMinutes = startHour * 60 + minutesFromStart;
             
@@ -5049,6 +6030,24 @@
                 }
             }
 
+            // Popular seletor de pacote no modal de agendamento
+            const pacSel = document.getElementById('newAgPacote');
+            if (pacSel) {
+                const currentPacId = agToEdit ? (agToEdit.pacoteId || '') : '';
+                const matchedPac = agToEdit ? findPacoteForAgendamento(agToEdit) : null;
+                const availablePacs = (state.pacotes || []).filter(p =>
+                    (p.status === 'ativo' && Number(p.cortesUsados || 0) < Number(p.totalCortes || 4)) ||
+                    p.id === currentPacId
+                );
+                pacSel.innerHTML = '<option value="">Sem pacote (cobrança avulsa)</option>' +
+                    availablePacs.map(p => {
+                        const rest = Math.max(0, Number(p.totalCortes || 4) - Number(p.cortesUsados || 0));
+                        return `<option value="${p.id}">🎟️ ${p.clienteNome} — ${p.tipoPacote} (${rest}/${p.totalCortes} rest.)</option>`;
+                    }).join('');
+                pacSel.value = currentPacId || (matchedPac ? matchedPac.id : '');
+                pacSel.disabled = Boolean(agToEdit && currentUser.role === 'barbeiro' && currentUser.barbeiroId && agToEdit.barbeiroId !== currentUser.barbeiroId);
+            }
+
             openModal('modalCriarAgendamento');
         }
 
@@ -5088,6 +6087,9 @@
                 return;
             }
 
+            const pacSel = document.getElementById('newAgPacote');
+            const pacoteId = pacSel ? (pacSel.value || null) : null;
+
             const payload = {
                 id: id || undefined,
                 nome,
@@ -5097,14 +6099,27 @@
                 servicoIds,
                 data,
                 hora,
-                status
+                status,
+                pacoteId
             };
 
+            let pacoteToastExtra = '';
             if (cloudConfig.isNeonConnected) {
                 try {
                     const res = await apiFetch('/api/agendamentos', 'POST', payload);
                     if (res && res.agendamento) {
                         payload.id = res.agendamento.id;
+                        payload.pacoteId = res.agendamento.pacoteId || null;
+                    }
+                    if (res && res.pacoteUpdate && res.pacoteUpdate.pacote) {
+                        const p = res.pacoteUpdate.pacote;
+                        const rest = Math.max(0, Number(p.totalCortes) - Number(p.cortesUsados));
+                        if (res.pacoteUpdate.action === 'descontado') {
+                            pacoteToastExtra = ` • 🎟️ Pacote: faltam ${rest}/${p.totalCortes}`;
+                        } else if (res.pacoteUpdate.action === 'devolvido') {
+                            pacoteToastExtra = ` • 🎟️ Corte devolvido ao pacote (${rest}/${p.totalCortes})`;
+                        }
+                        await loadState();
                     }
                 } catch (err) {
                     toast('Erro ao salvar no banco: ' + err.message);
@@ -5125,12 +6140,12 @@
                 state.agendamentos.push(payload);
             }
 
-            // Se o status for alterado para concluído, verificar e lançar no caixa se ainda não lançado
+            // Se o status for alterado para concluído, verificar e lançar no caixa se ainda não lançado (e não for pacote pré-pago)
             if (status === 'concluido') {
                 const agRef = state.agendamentos.find(x => x.id === payload.id) || payload;
                 const eExist = state.entradas.some(e => e.agendamentoId === payload.id);
-                if (!eExist) {
-                    const totalPrice = getAgendamentoTotalPrice(agRef);
+                const totalPrice = getAgendamentoTotalPrice(agRef);
+                if (!eExist && totalPrice > 0) {
                     const svcNome = getAgendamentoServicesNames(agRef);
                     const entPayload = {
                         desc: `Atendimento: ${nome} (${svcNome})`,
@@ -5834,7 +6849,7 @@
                             <td style="font-family:var(--font-mono);">${p.numAtendimentos}</td>
                             <td style="font-family:var(--font-mono);">${brl(p.fatGerado)}</td>
                             <td style="font-family:var(--font-mono); color:var(--brass-2); font-weight:600;">${brl(p.comissaoGerada)}</td>
-                            <td style="font-family:var(--font-mono); color:#9cd488;">${brl(p.pagoNoPeriodo)}</td>
+                            <td style="font-family:var(--font-mono); color:#15803D;">${brl(p.pagoNoPeriodo)}</td>
                             <td style="font-family:var(--font-mono); color:${p.saldoPendente > 0 ? 'var(--danger)' : 'var(--cream-dim)'}; font-weight:600;">${brl(p.saldoPendente)}</td>
                             <td style="text-align:right;">
                                 <button class="btn small" onclick="openPagarComissaoModal('${p.id}', ${p.saldoPendente}, '${start}', '${end}')">Repassar</button>
@@ -5863,7 +6878,7 @@
                             <td><b>${b ? b.nome : '—'}</b></td>
                             <td style="font-family:var(--font-mono); font-size:11.5px;">${dtIniFmt} a ${dtFimFmt}</td>
                             <td style="font-family:var(--font-mono);">${dtPagFmt}</td>
-                            <td style="font-family:var(--font-mono); color:#9cd488; font-weight:600;">${brl(pg.valor)}</td>
+                            <td style="font-family:var(--font-mono); color:#15803D; font-weight:600;">${brl(pg.valor)}</td>
                             <td style="color:var(--cream-dim);">${pg.obs || '—'}</td>
                             <td><span class="badge ok">${pg.status || 'pago'}</span></td>
                             <td style="text-align:right;">
@@ -6193,7 +7208,7 @@
                                 <td style="font-family:var(--font-mono); font-size:12px;">
                                     <span class="badge" style="background:rgba(201,162,39,0.12); color:var(--brass-2);">${item.pctComissao}%</span>
                                 </td>
-                                <td style="font-family:var(--font-mono); font-weight:700; color:#9cd488;">
+                                <td style="font-family:var(--font-mono); font-weight:700; color:#15803D;">
                                     ${brl(item.valorComissao)}
                                 </td>
                                 <td style="font-family:var(--font-mono); color:var(--cream-dim);">
@@ -6235,8 +7250,8 @@
                                         <span style="font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--cream);">${brl(item.valorBruto)}</span>
                                     </div>
                                     <div class="comissao-mobile-foot-right">
-                                        <span style="font-family:var(--font-mono); font-size:10px; text-transform:uppercase; color:#9cd488;">Comissão (${item.pctComissao}%)</span>
-                                        <span style="font-family:var(--font-mono); font-size:15px; font-weight:700; color:#9cd488;">${brl(item.valorComissao)}</span>
+                                        <span style="font-family:var(--font-mono); font-size:10px; text-transform:uppercase; color:#15803D;">Comissão (${item.pctComissao}%)</span>
+                                        <span style="font-family:var(--font-mono); font-size:15px; font-weight:700; color:#15803D;">${brl(item.valorComissao)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -6246,9 +7261,292 @@
             }
         }
 
+        /* ============================================================
+           PACOTES DE CORTES (CONTAGEM REGRESSIVA + FATURAMENTO)
+           ============================================================ */
+        let pacoteStatusFilter = 'ativo';
+
+        function setPacoteFilter(status, btnEl) {
+            pacoteStatusFilter = status;
+            document.querySelectorAll('#pacoteStatusFilters .dash-period-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderPacotes();
+        }
+
+        function applyPacotePreset(tipo, total, valor) {
+            document.getElementById('pacoteTipo').value = tipo;
+            document.getElementById('pacoteTotal').value = total;
+            document.getElementById('pacoteValor').value = valor;
+        }
+
+        function openPacoteModal(id = null, renewFrom = null) {
+            const titleEl = document.getElementById('modalPacoteTitle');
+            const barbSel = document.getElementById('pacoteBarbeiro');
+            const lancarWrap = document.getElementById('pacoteLancarFinWrap');
+            const lancarCb = document.getElementById('pacoteLancarFin');
+
+            if (barbSel) {
+                barbSel.innerHTML = '<option value="">Barbearia (Geral)</option>' +
+                    (state.barbeiros || []).map(b => `<option value="${b.id}">${b.nome}</option>`).join('');
+            }
+
+            if (id) {
+                const p = (state.pacotes || []).find(x => x.id === id);
+                if (!p) return;
+                titleEl.textContent = 'Editar Pacote';
+                document.getElementById('pacoteId').value = p.id;
+                document.getElementById('pacoteClienteNome').value = p.clienteNome || '';
+                document.getElementById('pacoteClienteTel').value = p.clienteTel || '';
+                document.getElementById('pacoteTipo').value = p.tipoPacote || '4 Cortes';
+                document.getElementById('pacoteTotal').value = p.totalCortes || 4;
+                document.getElementById('pacoteUsados').value = p.cortesUsados || 0;
+                document.getElementById('pacoteValor').value = p.valor || 0;
+                document.getElementById('pacoteDataCompra').value = p.dataCompra || getLocalDateStr();
+                document.getElementById('pacoteObs').value = p.obs || '';
+                if (barbSel) barbSel.value = p.barbeiroId || '';
+                if (lancarWrap) lancarWrap.style.display = 'none';
+            } else {
+                titleEl.textContent = renewFrom ? 'Renovar Pacote de Cortes' : 'Novo Pacote de Cortes';
+                document.getElementById('pacoteId').value = '';
+                document.getElementById('pacoteClienteNome').value = renewFrom ? (renewFrom.clienteNome || '') : '';
+                document.getElementById('pacoteClienteTel').value = renewFrom ? (renewFrom.clienteTel || '') : '';
+                document.getElementById('pacoteTipo').value = renewFrom ? (renewFrom.tipoPacote || '4 Cortes') : '4 Cortes';
+                document.getElementById('pacoteTotal').value = renewFrom ? (renewFrom.totalCortes || 4) : 4;
+                document.getElementById('pacoteUsados').value = 0;
+                document.getElementById('pacoteValor').value = renewFrom ? (renewFrom.valor || 90) : 90;
+                document.getElementById('pacoteDataCompra').value = getLocalDateStr();
+                document.getElementById('pacoteObs').value = '';
+                if (barbSel) {
+                    barbSel.value = (renewFrom && renewFrom.barbeiroId) || (currentUser.role === 'barbeiro' ? currentUser.barbeiroId : '');
+                }
+                if (lancarWrap) lancarWrap.style.display = 'flex';
+                if (lancarCb) lancarCb.checked = true;
+            }
+
+            openModal('modalPacote');
+        }
+
+        async function savePacote() {
+            const id = document.getElementById('pacoteId').value;
+            const clienteNome = document.getElementById('pacoteClienteNome').value.trim();
+            const clienteTel = document.getElementById('pacoteClienteTel').value.trim().replace(/\D/g, '');
+            const tipoPacote = document.getElementById('pacoteTipo').value.trim();
+            const totalCortes = Math.max(1, parseInt(document.getElementById('pacoteTotal').value, 10) || 4);
+            const cortesUsados = Math.min(totalCortes, Math.max(0, parseInt(document.getElementById('pacoteUsados').value, 10) || 0));
+            const valor = parseFloat(document.getElementById('pacoteValor').value) || 0;
+            const barbeiroId = document.getElementById('pacoteBarbeiro').value || null;
+            const dataCompra = document.getElementById('pacoteDataCompra').value || getLocalDateStr();
+            const obs = document.getElementById('pacoteObs').value.trim();
+            const lancarFinanceiro = !id && Boolean(document.getElementById('pacoteLancarFin')?.checked);
+
+            if (!clienteNome || !clienteTel || !tipoPacote) {
+                toast('Preencha nome do cliente, WhatsApp e tipo do pacote.');
+                return;
+            }
+
+            const payload = {
+                id: id || undefined,
+                clienteNome,
+                clienteTel,
+                tipoPacote,
+                totalCortes,
+                cortesUsados,
+                valor,
+                barbeiroId,
+                dataCompra,
+                obs,
+                lancarFinanceiro
+            };
+
+            if (cloudConfig.isNeonConnected) {
+                try {
+                    const res = await apiFetch('/api/pacotes', 'POST', payload);
+                    if (res && res.ok) {
+                        closeModal('modalPacote');
+                        await loadState();
+                        toast(id ? 'Pacote atualizado!' : (lancarFinanceiro ? 'Pacote salvo e lançado no Faturamento!' : 'Pacote salvo!'));
+                        return;
+                    }
+                } catch (err) {
+                    toast('Erro ao salvar pacote: ' + err.message);
+                    return;
+                }
+            }
+
+            // Fallback local
+            if (!state.pacotes) state.pacotes = [];
+            const status = cortesUsados >= totalCortes ? 'concluido' : 'ativo';
+            if (id) {
+                const idx = state.pacotes.findIndex(x => x.id === id);
+                if (idx !== -1) Object.assign(state.pacotes[idx], payload, { status });
+            } else {
+                state.pacotes.unshift({ ...payload, id: 'pac_' + uid(), status });
+            }
+            await persist();
+            closeModal('modalPacote');
+            renderPacotes();
+            toast('Pacote salvo!');
+        }
+
+        async function adjustPacoteCut(id, action) {
+            const p = (state.pacotes || []).find(x => x.id === id);
+            if (!p) return;
+
+            if (cloudConfig.isNeonConnected) {
+                try {
+                    const res = await apiFetch('/api/pacotes', 'PATCH', { id, action });
+                    if (res && res.pacote) {
+                        const rest = Math.max(0, Number(res.pacote.totalCortes) - Number(res.pacote.cortesUsados));
+                        await loadState();
+                        toast(action === 'descontar'
+                            ? (rest > 0 ? `✂️ -1 corte descontado! Faltam ${rest} de ${res.pacote.totalCortes}.` : `✅ Último corte usado! Pacote finalizado.`)
+                            : `↩️ +1 corte devolvido! Restam ${rest} de ${res.pacote.totalCortes}.`);
+                        return;
+                    }
+                } catch (err) {
+                    toast('Erro ao atualizar pacote: ' + err.message);
+                    return;
+                }
+            }
+
+            if (action === 'descontar') {
+                p.cortesUsados = Math.min(p.totalCortes, (p.cortesUsados || 0) + 1);
+            } else {
+                p.cortesUsados = Math.max(0, (p.cortesUsados || 0) - 1);
+            }
+            p.status = p.cortesUsados >= p.totalCortes ? 'concluido' : 'ativo';
+            await persist();
+            renderPacotes();
+            renderAgendaTimeline();
+        }
+
+        function renewPacote(id) {
+            const p = (state.pacotes || []).find(x => x.id === id);
+            if (!p) return;
+            openPacoteModal(null, p);
+        }
+
+        async function deletePacote(id) {
+            const p = (state.pacotes || []).find(x => x.id === id);
+            if (!p) return;
+            if (!confirm(`Excluir o pacote de "${p.clienteNome}"?`)) return;
+
+            if (cloudConfig.isNeonConnected) {
+                try {
+                    await apiFetch(`/api/pacotes?id=${encodeURIComponent(id)}`, 'DELETE', { id });
+                    await loadState();
+                    toast('Pacote removido.');
+                    return;
+                } catch (err) {
+                    toast('Erro ao remover pacote: ' + err.message);
+                    return;
+                }
+            }
+
+            state.pacotes = (state.pacotes || []).filter(x => x.id !== id);
+            await persist();
+            renderPacotes();
+            toast('Pacote removido.');
+        }
+
+        function renderPacotes() {
+            const grid = document.getElementById('pacotesGrid');
+            if (!grid) return;
+
+            const all = state.pacotes || [];
+            const ativos = all.filter(p => p.status === 'ativo' && Number(p.cortesUsados || 0) < Number(p.totalCortes || 4));
+            const totalRestantes = ativos.reduce((s, p) => s + Math.max(0, Number(p.totalCortes || 4) - Number(p.cortesUsados || 0)), 0);
+            const totalReceita = all.reduce((s, p) => s + Number(p.valor || 0), 0);
+
+            const elAtivos = document.getElementById('pacoteKpiAtivos');
+            const elRest = document.getElementById('pacoteKpiRestantes');
+            const elRec = document.getElementById('pacoteKpiReceita');
+            if (elAtivos) elAtivos.textContent = ativos.length;
+            if (elRest) elRest.textContent = totalRestantes;
+            if (elRec) elRec.textContent = brl(totalReceita);
+
+            const q = (document.getElementById('pacoteSearchInput')?.value || '').trim().toLowerCase();
+            const qDigits = q.replace(/\D/g, '');
+
+            const filtered = all.filter(p => {
+                const isAtivo = p.status === 'ativo' && Number(p.cortesUsados || 0) < Number(p.totalCortes || 4);
+                if (pacoteStatusFilter === 'ativo' && !isAtivo) return false;
+                if (pacoteStatusFilter === 'concluido' && isAtivo) return false;
+                if (q) {
+                    const matchNome = (p.clienteNome || '').toLowerCase().includes(q);
+                    const matchTipo = (p.tipoPacote || '').toLowerCase().includes(q);
+                    const matchTel = qDigits && (p.clienteTel || '').replace(/\D/g, '').includes(qDigits);
+                    return matchNome || matchTipo || matchTel;
+                }
+                return true;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="panel-box" style="grid-column:1/-1; text-align:center; padding:36px 16px; color:#64748B;">
+                    Nenhum pacote encontrado nesta visualização. Clique em <b>"+ Novo Pacote"</b> para cadastrar (4 Cortes R$ 90 ou 4 Cortes + Barba R$ 150).
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const total = Math.max(1, Number(p.totalCortes || 4));
+                const usados = Math.min(total, Math.max(0, Number(p.cortesUsados || 0)));
+                const restantes = Math.max(0, total - usados);
+                const isDone = restantes === 0;
+                const pillClass = isDone ? 'concluido' : (restantes === 1 ? 'ultimo' : 'ativo');
+                const pillText = isDone
+                    ? `✓ Finalizado (${usados}/${total})`
+                    : (restantes === 1 ? `⚠️ Último corte (1/${total})` : `Faltam ${restantes} de ${total}`);
+                const barb = (state.barbeiros || []).find(b => b.id === p.barbeiroId);
+                const dataFmt = p.dataCompra ? new Date(p.dataCompra + 'T00:00:00').toLocaleDateString('pt-BR') : '—';
+
+                let segsHTML = '';
+                for (let i = 0; i < Math.min(total, 12); i++) {
+                    segsHTML += `<div class="pacote-seg ${i < usados ? 'usado' : ''}"></div>`;
+                }
+
+                return `
+                    <div class="pacote-card ${isDone ? 'finalizado' : ''}">
+                        <div class="pacote-card-head">
+                            <div>
+                                <div class="pacote-client-name">${p.clienteNome}</div>
+                                <div class="pacote-client-tel">📞 ${p.clienteTel}</div>
+                            </div>
+                            <span class="pacote-countdown-pill ${pillClass}">${pillText}</span>
+                        </div>
+
+                        <div class="pacote-meta-row">
+                            <span style="font-weight:600; color:#0F172A;">🎟️ ${p.tipoPacote}</span>
+                            <span style="font-family:var(--font-mono); font-weight:700; color:#15803D;">${brl(p.valor)}</span>
+                        </div>
+
+                        <div class="pacote-segments" style="grid-template-columns: repeat(${Math.min(total, 12)}, 1fr);" title="${usados} usados de ${total}">
+                            ${segsHTML}
+                        </div>
+
+                        <div class="pacote-meta-row" style="font-size:11.5px;">
+                            <span>Usados: <b>${usados}/${total}</b>${barb ? ` • ${barb.nome}` : ''}</span>
+                            <span>Compra: ${dataFmt}</span>
+                        </div>
+                        ${p.obs ? `<div style="font-size:11.5px; color:#64748B;">Obs: ${p.obs}</div>` : ''}
+
+                        <div class="pacote-actions">
+                            ${!isDone ? `<button class="btn small" style="padding:6px 12px; font-size:12px;" onclick="adjustPacoteCut('${p.id}', 'descontar')">−1 Corte</button>` : ''}
+                            ${usados > 0 ? `<button class="btn ghost small" style="padding:6px 10px; font-size:12px;" onclick="adjustPacoteCut('${p.id}', 'devolver')" title="Devolver 1 corte">+1</button>` : ''}
+                            <button class="btn ghost small" style="padding:6px 10px; font-size:12px;" onclick="renewPacote('${p.id}')" title="Vender novo pacote para este cliente">↻ Renovar</button>
+                            <div style="margin-left:auto; display:flex; gap:4px;">
+                                <button class="icon-btn" onclick="openPacoteModal('${p.id}')" title="Editar">✎</button>
+                                <button class="icon-btn del" onclick="deletePacote('${p.id}')" title="Excluir">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function renderAdmin() {
             renderBarbeirosTable(); renderServicosTable(); renderHorarios();
-            renderAgendamentos(); renderDashboard(); renderFinanceiro();
+            renderAgendamentos(); renderPacotes(); renderDashboard(); renderFinanceiro();
             renderComissaoDetalhada();
             renderAgendaTimeline();
         }
