@@ -2,7 +2,7 @@
 // Gestão de Pacotes de Cortes com Contagem Regressiva e integração com Faturamento
 import { query, isDbConfigured } from '../lib/db.js';
 import { verifyAuth } from '../lib/authCheck.js';
-import { ensurePacotesSchema, descontarCortePacote, devolverCortePacote } from '../lib/pacoteHelper.js';
+import { ensurePacotesSchema, descontarCortePacote, devolverCortePacote, findActivePacoteByPhone } from '../lib/pacoteHelper.js';
 
 export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -13,6 +13,30 @@ export default async function handler(req, res) {
 
     if (!isDbConfigured) {
         return res.status(200).json({ ok: false, isDbConfigured: false, message: 'DATABASE_URL não configurada.' });
+    }
+
+    // Consulta pública somente-leitura do saldo de pacote pelo WhatsApp (usada no agendamento do cliente)
+    if (req.method === 'GET' && req.query?.tel) {
+        try {
+            const matched = await findActivePacoteByPhone(req.query.tel);
+            if (!matched) {
+                return res.status(200).json({ ok: true, found: false });
+            }
+            const total = Number(matched.totalCortes || 4);
+            const usados = Number(matched.cortesUsados || 0);
+            return res.status(200).json({
+                ok: true,
+                found: true,
+                pacote: {
+                    tipoPacote: matched.tipoPacote,
+                    totalCortes: total,
+                    cortesUsados: usados,
+                    restantes: Math.max(0, total - usados)
+                }
+            });
+        } catch (err) {
+            return res.status(200).json({ ok: true, found: false });
+        }
     }
 
     const auth = await verifyAuth(req);

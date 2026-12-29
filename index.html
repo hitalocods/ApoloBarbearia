@@ -659,6 +659,162 @@
             border: 1px solid var(--line);
         }
 
+        /* Seção de Pacotes no Agendamento do Cliente */
+        .pacote-client-section {
+            margin-bottom: 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .pacote-client-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--cream-dim);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pacote-client-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .pacote-client-card {
+            background: var(--surface);
+            border: 1.5px solid var(--line-bright);
+            border-radius: var(--radius-sm);
+            padding: 14px 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: var(--shadow-sm);
+            user-select: none;
+        }
+
+        .pacote-client-card:hover {
+            border-color: var(--ink);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pacote-client-card.selected {
+            border: 2px solid var(--ink);
+            background: var(--surface);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .pacote-client-card .svc-check {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid var(--line-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: transparent;
+            background: var(--bg);
+        }
+
+        .pacote-client-card.selected .svc-check {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--on-primary);
+            font-weight: 800;
+        }
+
+        .pacote-client-card .pac-tag {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            background: #F0FDF4;
+            color: #15803D;
+            border: 1px solid #BBF7D0;
+            margin-bottom: 2px;
+        }
+
+        .pacote-client-card .nome {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--ink);
+            padding-right: 24px;
+            line-height: 1.25;
+        }
+
+        .pacote-client-card .sub {
+            font-size: 11.5px;
+            color: var(--cream-dim);
+            line-height: 1.3;
+        }
+
+        .pacote-client-card .meta {
+            font-size: 11.5px;
+            color: var(--cream-dim);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px solid var(--line);
+        }
+
+        .pacote-client-card .meta b {
+            color: #15803D;
+            font-size: 13px;
+            font-weight: 700;
+            background: #F0FDF4;
+            padding: 2px 9px;
+            border-radius: var(--radius-pill);
+            border: 1px solid #BBF7D0;
+        }
+
+        .cli-pacote-status {
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            display: none;
+        }
+
+        .cli-pacote-status.ativo {
+            display: block;
+            background: #F0FDF4;
+            color: #15803D;
+            border: 1px solid #BBF7D0;
+        }
+
+        .cli-pacote-status.novo {
+            display: block;
+            background: var(--surface-2);
+            color: var(--ink);
+            border: 1px solid var(--line-bright);
+        }
+
+        @media(max-width: 600px) {
+            .pacote-client-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Selection Floating Bar */
         .svc-selection-bar {
             margin-top: 20px;
@@ -1190,8 +1346,14 @@
 
         <!-- STEP 2: serviço -->
         <div class="flow-step" id="step-2">
-            <div class="step-label"><span class="n">2</span><span class="t">Escolha os serviços</span></div>
-            <p style="font-size:13.5px; color:var(--cream-dim); margin-bottom:14px;">Você pode escolher <b>mais de um serviço</b> (quantos desejar):</p>
+            <div class="step-label"><span class="n">2</span><span class="t">Escolha o pacote ou serviços</span></div>
+
+            <div class="pacote-client-section">
+                <div class="pacote-client-title">🎟️ Agendar pelo Pacote (já tem ou quer fechar)</div>
+                <div class="pacote-client-grid" id="clientPacoteGrid"></div>
+            </div>
+
+            <p style="font-size:13.5px; color:var(--cream-dim); margin-bottom:14px;">Ou escolha <b>serviços avulsos</b> (pode selecionar mais de um):</p>
             <div class="svc-grid" id="clientSvcGrid"></div>
             <div class="svc-selection-bar" id="svcSelectionBar" style="display:none;">
                 <div>
@@ -1229,7 +1391,8 @@
                 </div>
                 <div class="field full">
                     <label>Seu WhatsApp (com DDD)</label>
-                    <input id="cliTel" placeholder="(86) 99999-9999">
+                    <input id="cliTel" placeholder="(86) 99999-9999" oninput="onClientTelInput()">
+                    <div id="cliPacoteStatus" class="cli-pacote-status"></div>
                 </div>
             </div>
             <div class="step-nav">
@@ -1413,7 +1576,26 @@
         /* ============================================================
            BOOKING FLOW (SUPORTE A MÚLTIPLOS SERVIÇOS)
            ============================================================ */
-        let booking = { barbeiroId: null, servicoIds: [], data: null, hora: null };
+        const CLIENT_PACOTES = [
+            {
+                key: 'pac_4_cortes',
+                tipo: '4 Cortes',
+                subtitulo: 'Use seu pacote ativo ou feche na barbearia',
+                valor: 90,
+                duracao: 30,
+                matchKeywords: ['corte']
+            },
+            {
+                key: 'pac_4_cortes_barba',
+                tipo: '4 Cortes + Barba',
+                subtitulo: 'Use seu pacote ativo ou feche na barbearia',
+                valor: 150,
+                duracao: 50,
+                matchKeywords: ['barba', 'corte']
+            }
+        ];
+
+        let booking = { barbeiroId: null, servicoIds: [], data: null, hora: null, pacoteEscolhido: null, pacoteAtivo: null };
 
         function initials(nome) { return (nome || '').split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase(); }
         function avatarHTML(b) { return b.foto ? `<img src="${b.foto}" alt="${b.nome}">` : initials(b.nome); }
@@ -1424,11 +1606,13 @@
         }
 
         function getSelectedDuration() {
+            if (booking.pacoteEscolhido) return Number(booking.pacoteEscolhido.duracao || 30);
             const svcs = getSelectedServices();
             return svcs.reduce((sum, s) => sum + Number(s.duracao || 30), 0);
         }
 
         function getSelectedPrice() {
+            if (booking.pacoteEscolhido) return Number(booking.pacoteEscolhido.valor || 0);
             const svcs = getSelectedServices();
             return svcs.reduce((sum, s) => sum + Number(s.preco || 0), 0);
         }
@@ -1460,7 +1644,56 @@
             renderClientServicos();
         }
 
+        function resolveServiceIdForPacote(pacObj) {
+            const svcs = state.servicos || [];
+            if (!svcs.length) return null;
+            if (pacObj.key === 'pac_4_cortes_barba') {
+                const matchBoth = svcs.find(s => {
+                    const n = (s.nome || '').toLowerCase();
+                    return n.includes('corte') && n.includes('barba');
+                });
+                if (matchBoth) return matchBoth.id;
+            } else {
+                const matchCorte = svcs.find(s => {
+                    const n = (s.nome || '').toLowerCase();
+                    return n.includes('corte') && !n.includes('barba');
+                });
+                if (matchCorte) return matchCorte.id;
+            }
+            return svcs[0].id;
+        }
+
+        function renderClientPacotes() {
+            const pGrid = document.getElementById('clientPacoteGrid');
+            if (!pGrid) return;
+            pGrid.innerHTML = CLIENT_PACOTES.map(p => {
+                const isSel = booking.pacoteEscolhido && booking.pacoteEscolhido.key === p.key;
+                return `<div class="pacote-client-card ${isSel ? 'selected' : ''}" onclick="selectClientPacote('${p.key}')">
+                    <div class="svc-check">${isSel ? '✓' : ''}</div>
+                    <span class="pac-tag">Pacote • 4 cortes</span>
+                    <div class="nome">${p.tipo}</div>
+                    <div class="sub">${p.subtitulo}</div>
+                    <div class="meta"><span>⏱️ ${p.duracao} min/corte</span><b>${brl(p.valor)}</b></div>
+                </div>`;
+            }).join('');
+        }
+
+        function selectClientPacote(key) {
+            const pac = CLIENT_PACOTES.find(p => p.key === key);
+            if (!pac) return;
+            if (booking.pacoteEscolhido && booking.pacoteEscolhido.key === key) {
+                booking.pacoteEscolhido = null;
+                booking.servicoIds = [];
+            } else {
+                booking.pacoteEscolhido = pac;
+                const mappedId = resolveServiceIdForPacote(pac);
+                booking.servicoIds = mappedId ? [mappedId] : [];
+            }
+            renderClientServicos();
+        }
+
         function renderClientServicos() {
+            renderClientPacotes();
             const grid = document.getElementById('clientSvcGrid');
             if (!grid) return;
             grid.innerHTML = '';
@@ -1470,7 +1703,7 @@
                 return;
             }
             state.servicos.forEach(s => {
-                const isSelected = booking.servicoIds && booking.servicoIds.includes(s.id);
+                const isSelected = !booking.pacoteEscolhido && booking.servicoIds && booking.servicoIds.includes(s.id);
                 grid.innerHTML += `<div class="svc-card ${isSelected ? 'selected' : ''}" onclick="toggleServico('${s.id}')">
                     <div class="svc-check">${isSelected ? '✓' : ''}</div>
                     <div class="nome">${s.nome}</div>
@@ -1481,6 +1714,10 @@
         }
 
         function toggleServico(id) {
+            if (booking.pacoteEscolhido) {
+                booking.pacoteEscolhido = null;
+                booking.servicoIds = [];
+            }
             if (!booking.servicoIds) booking.servicoIds = [];
             const idx = booking.servicoIds.indexOf(id);
             if (idx > -1) {
@@ -1494,11 +1731,19 @@
         function updateServicoSelectionBar() {
             const bar = document.getElementById('svcSelectionBar');
             if (!bar) return;
+            const countText = document.getElementById('svcCountText');
+            const metaText = document.getElementById('svcMetaText');
+
+            if (booking.pacoteEscolhido) {
+                bar.style.display = 'flex';
+                if (countText) countText.textContent = `🎟️ Pacote: ${booking.pacoteEscolhido.tipo}`;
+                if (metaText) metaText.textContent = `⏱️ ${booking.pacoteEscolhido.duracao} min • 💰 Pacote ${brl(booking.pacoteEscolhido.valor)} (ou desconto no seu pacote ativo)`;
+                return;
+            }
+
             const count = booking.servicoIds ? booking.servicoIds.length : 0;
             if (count > 0) {
                 bar.style.display = 'flex';
-                const countText = document.getElementById('svcCountText');
-                const metaText = document.getElementById('svcMetaText');
                 if (countText) countText.textContent = `${count} ${count === 1 ? 'serviço selecionado' : 'serviços selecionados'}`;
                 if (metaText) metaText.textContent = `⏱️ Duração total: ${getSelectedDuration()} min • 💰 Total: ${brl(getSelectedPrice())}`;
             } else {
@@ -1667,6 +1912,52 @@
             renderSummary();
         }
 
+        let telLookupTimer = null;
+        function onClientTelInput() {
+            clearTimeout(telLookupTimer);
+            const tel = (document.getElementById('cliTel')?.value || '').replace(/\D/g, '');
+            const statusEl = document.getElementById('cliPacoteStatus');
+            if (tel.length < 8) {
+                booking.pacoteAtivo = null;
+                if (statusEl) {
+                    if (booking.pacoteEscolhido) {
+                        statusEl.className = 'cli-pacote-status novo';
+                        statusEl.textContent = `🎟️ Pacote ${booking.pacoteEscolhido.tipo} (${brl(booking.pacoteEscolhido.valor)}) — se você já tem pacote ativo, digite seu WhatsApp para ver quantos cortes restam.`;
+                    } else {
+                        statusEl.className = 'cli-pacote-status';
+                        statusEl.textContent = '';
+                    }
+                }
+                return;
+            }
+            telLookupTimer = setTimeout(async () => {
+                if (!isDbConnected) return;
+                try {
+                    const res = await apiFetch(`/api/pacotes?tel=${encodeURIComponent(tel)}`);
+                    if (res && res.found && res.pacote) {
+                        booking.pacoteAtivo = res.pacote;
+                        if (statusEl) {
+                            statusEl.className = 'cli-pacote-status ativo';
+                            statusEl.textContent = `🎟️ Pacote ativo encontrado (${res.pacote.tipoPacote})! Você tem ${res.pacote.restantes} de ${res.pacote.totalCortes} cortes restantes — este corte será descontado do seu pacote.`;
+                        }
+                        renderSummary();
+                    } else {
+                        booking.pacoteAtivo = null;
+                        if (statusEl) {
+                            if (booking.pacoteEscolhido) {
+                                statusEl.className = 'cli-pacote-status novo';
+                                statusEl.textContent = `🎟️ Novo pacote (${booking.pacoteEscolhido.tipo} — ${brl(booking.pacoteEscolhido.valor)}) — o barbeiro ativa seu pacote na barbearia.`;
+                            } else {
+                                statusEl.className = 'cli-pacote-status';
+                                statusEl.textContent = '';
+                            }
+                        }
+                        renderSummary();
+                    }
+                } catch (e) {}
+            }, 350);
+        }
+
         function renderSummary() {
             const barb = state.barbeiros.find(b => b.id === booking.barbeiroId);
             const svcs = getSelectedServices();
@@ -1675,17 +1966,40 @@
             const d = new Date(booking.data + 'T00:00:00');
             const dataFmt = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
 
-            const svcsListHTML = svcs.map(s => `<div style="font-size:13px; color:var(--cream); display:flex; justify-content:space-between; margin-top:3px;"><span>• ${s.nome} (${s.duracao} min)</span><b>${brl(s.preco)}</b></div>`).join('');
+            let servicoBlockHTML = '';
+            let valorFinalLabel = brl(totalPreco);
+
+            if (booking.pacoteEscolhido) {
+                servicoBlockHTML = `
+                    <div class="summary-row">
+                        <span>Pacote Selecionado</span>
+                        <b>🎟️ ${booking.pacoteEscolhido.tipo} (${totalDur} min)</b>
+                    </div>
+                `;
+                if (booking.pacoteAtivo) {
+                    valorFinalLabel = `Pacote Ativo (${booking.pacoteAtivo.restantes}/${booking.pacoteAtivo.totalCortes} rest.)`;
+                } else {
+                    valorFinalLabel = `${brl(booking.pacoteEscolhido.valor)} (Pacote 4 cortes)`;
+                }
+            } else {
+                const svcsListHTML = svcs.map(s => `<div style="font-size:13px; color:var(--cream); display:flex; justify-content:space-between; margin-top:3px;"><span>• ${s.nome} (${s.duracao} min)</span><b>${brl(s.preco)}</b></div>`).join('');
+                servicoBlockHTML = `
+                    <div class="summary-row" style="flex-direction:column; gap:4px;">
+                        <div style="display:flex; justify-content:space-between; width:100%;"><span>Serviços Escolhidos (${svcs.length})</span><b>${totalDur} min total</b></div>
+                        <div style="padding-left:6px; margin-top:4px;">${svcsListHTML}</div>
+                    </div>
+                `;
+                if (booking.pacoteAtivo) {
+                    valorFinalLabel = `Pacote Ativo (${booking.pacoteAtivo.restantes}/${booking.pacoteAtivo.totalCortes} rest.)`;
+                }
+            }
 
             document.getElementById('bookingSummary').innerHTML = `
                 <div class="summary-row"><span>Barbeiro</span><b>${barb ? barb.nome : '—'}</b></div>
-                <div class="summary-row" style="flex-direction:column; gap:4px;">
-                    <div style="display:flex; justify-content:space-between; width:100%;"><span>Serviços Escolhidos (${svcs.length})</span><b>${totalDur} min total</b></div>
-                    <div style="padding-left:6px; margin-top:4px;">${svcsListHTML}</div>
-                </div>
+                ${servicoBlockHTML}
                 <div class="summary-row"><span>Data</span><b>${dataFmt}</b></div>
                 <div class="summary-row"><span>Horário de Início</span><b>${booking.hora}</b></div>
-                <div class="summary-row"><span>Valor Total</span><b>${brl(totalPreco)}</b></div>
+                <div class="summary-row"><span>Valor Total</span><b>${valorFinalLabel}</b></div>
             `;
         }
 
@@ -1762,17 +2076,25 @@
 
             const barb = state.barbeiros.find(b => b.id === booking.barbeiroId);
             const svcs = getSelectedServices();
-            const servicosNomes = svcs.map(s => s.nome).join(' + ');
+            const servicosNomes = booking.pacoteEscolhido
+                ? `Pacote ${booking.pacoteEscolhido.tipo}`
+                : svcs.map(s => s.nome).join(' + ');
             const totalValor = getSelectedPrice();
             const totalDur = getSelectedDuration();
             const d = new Date(booking.data + 'T00:00:00');
             const dataFmt = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+
+            const linhaValor = booking.pacoteAtivo
+                ? `🎟️ Pacote Ativo (${booking.pacoteAtivo.tipoPacote} — ${booking.pacoteAtivo.restantes}/${booking.pacoteAtivo.totalCortes} restantes)`
+                : (booking.pacoteEscolhido
+                    ? `🎟️ Pacote: ${booking.pacoteEscolhido.tipo} (${brl(booking.pacoteEscolhido.valor)})`
+                    : `💰 Total: ${brl(totalValor)}`);
             
             const msg = encodeURIComponent(
                 `Olá ${barb ? barb.nome : ''}! Sou ${nome} e acabei de agendar na Apolo Barbearia:\n` +
                 `✂️ Serviços: ${servicosNomes}\n` +
                 `⏱️ Duração: ${totalDur} min\n` +
-                `💰 Total: ${brl(totalValor)}\n` +
+                `${linhaValor}\n` +
                 `📅 Data: ${dataFmt} às ${booking.hora}`
             );
             
@@ -1785,9 +2107,11 @@
         }
 
         function resetBooking() {
-            booking = { barbeiroId: null, servicoIds: [], data: null, hora: null };
+            booking = { barbeiroId: null, servicoIds: [], data: null, hora: null, pacoteEscolhido: null, pacoteAtivo: null };
             document.getElementById('cliNome').value = '';
             document.getElementById('cliTel').value = '';
+            const statusEl = document.getElementById('cliPacoteStatus');
+            if (statusEl) { statusEl.className = 'cli-pacote-status'; statusEl.textContent = ''; }
             renderClientBarbeiros();
             goStep(1);
         }
